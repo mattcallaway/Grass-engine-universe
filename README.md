@@ -2,13 +2,13 @@
 
 Grass Engine Universe is a proposed research workspace for following public decisions across legislation, local government, elections and campaign finance. Its first job is to help someone answer a question with a dated record, a citation and a clear account of what still needs checking. A local organization could follow an issue through a city agenda, a council vote, a state bill, an implementation contract and subsequent monitoring, with the original evidence available at each step.
 
-**Planned first release.** Build a sourced Sonoma County elected-official roster and one dashboard linking public decisions, campaign finance and documented support. Start with three pilot profiles and two local meeting sources. The workspace will run on the VPS and the local model can assist with classification and cited drafts. [Roadmap and benchmarks](ROADMAP.md) · [Elected officials and dashboard plan](docs/roadmaps/ELECTED_OFFICIALS_AND_DASHBOARD.md)
+**Planned first build.** Extend Policy Trackr with one searchable issue register for state, federal and local public actions. Start with the cached legislative corpus, manually acquired municipal records, and cron scans of official County and Santa Rosa calendar pages. Extend the existing classification engine and worker to local material. Independent actions remain searchable and followable. Documented crossovers get their own sourced links. [Roadmap and benchmarks](ROADMAP.md) · [Product and engineering plans](docs/roadmaps/README.md)
 
 ## What exists today
 
 | Component | Verified baseline | First role in Grass Engine Universe |
 |---|---|---|
-| [Policy Trackr](https://github.com/mattcallaway/legiscan_private) | Streamlit tracker, LegiScan corpus, keyword scans, staff mapping, user accounts, CLI source and job history | Read-only public legislative record connector |
+| [Policy Trackr](https://github.com/mattcallaway/legiscan_private) | Streamlit tracker, LegiScan corpus, Topic Inbox and Civic Tags, quota controls and durable worker | Application base, cached legislative actions and classification |
 | Sonoma Political Reader | SQLite, source and filing workflow, 72 embedded HTML collections and a source-linked research workbench | Finance evidence adapter and model for coverage tracking |
 | [CivicData](https://github.com/mattcallaway/local_voter_file_app) | Python and pywebview desktop UI, mapped CSV import, local SQLite and full-text search | Outside the first release |
 | [Priority Precinct Generator](https://github.com/mattcallaway/priority_precinct_generator_beta) | Streamlit, Statement of Votes handling, spatial overlays and diagnostics | Outside the first release |
@@ -72,6 +72,7 @@ The VPS hosts the workspace, scheduler, evidence store and public-data adapters.
 |---|---|
 | [Roadmap and benchmarks](ROADMAP.md) | Planned checkpoints and how to measure them |
 | [Elected officials and dashboard plan](docs/roadmaps/ELECTED_OFFICIALS_AND_DASHBOARD.md) | Current scope, available records and missing capabilities |
+| [Current LegiScan audit and module atlas](https://github.com/mattcallaway/legiscan_private/tree/fcd557aac69150ccd270e3fc463118d688945028/docs/techmap) | Current implementation map and audited baseline |
 | [Project inventory and technical atlas](docs/01_Application_Atlas.md) | Revisions, app profiles, normal entry points, dependencies and design limits |
 | [Sonoma Reader](docs/02_Sonoma_Reader.md) | Snapshot, rebuild and accounting findings |
 | [Municipal engine and source registry](docs/03_Municipal_Engine.md) | County and all nine cities, ingest lifecycle and fixture plan |
