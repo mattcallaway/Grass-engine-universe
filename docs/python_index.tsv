@@ -1,0 +1,410 @@
+Project	Source path	First line	Last line	Type	Symbol	Arguments
+legiscan_private	auth.py	30	34	FunctionDef	get_user_data_dir	username: str
+legiscan_private	auth.py	38	46	FunctionDef	_load_users	""
+legiscan_private	auth.py	49	59	FunctionDef	_save_users	users: dict
+legiscan_private	auth.py	63	64	FunctionDef	_hash_password	plaintext: str
+legiscan_private	auth.py	67	71	FunctionDef	_check_password	plaintext: str, hashed: str
+legiscan_private	auth.py	75	77	FunctionDef	get_current_user	""
+legiscan_private	auth.py	80	82	FunctionDef	is_admin	""
+legiscan_private	auth.py	85	86	FunctionDef	logout	""
+legiscan_private	auth.py	89	121	FunctionDef	register_user	username: str, password: str, api_key: str=''
+legiscan_private	auth.py	124	138	FunctionDef	login_user	username: str, password: str
+legiscan_private	auth.py	141	148	FunctionDef	login_as_guest	""
+legiscan_private	auth.py	151	153	FunctionDef	is_guest	""
+legiscan_private	auth.py	156	164	FunctionDef	update_password	username: str, new_password: str
+legiscan_private	auth.py	167	177	FunctionDef	update_api_key	username: str, api_key: str
+legiscan_private	auth.py	180	190	FunctionDef	admin_list_users	""
+legiscan_private	auth.py	193	199	FunctionDef	admin_delete_user	target: str
+legiscan_private	auth.py	202	208	FunctionDef	admin_set_role	target: str, role: str
+legiscan_private	auth.py	212	299	FunctionDef	render_auth_page	""
+legiscan_private	auth.py	303	354	FunctionDef	render_account_settings_sidebar	""
+legiscan_private	auth.py	358	412	FunctionDef	render_admin_user_management	""
+legiscan_private	cli.py	14	71	FunctionDef	main	""
+legiscan_private	corpus_manager.py	75	85	FunctionDef	_safe_join_list	items, key: Optional[str]=None, sep: str='; '
+legiscan_private	corpus_manager.py	89	149	FunctionDef	_flatten_bill_to_row	details: dict, jurisdiction: str, session_id: int
+legiscan_private	corpus_manager.py	267	1459	ClassDef	CorpusManager	""
+legiscan_private	corpus_manager.py	270	283	FunctionDef	CorpusManager.__init__	self, db_path: str, api_key: str, rate_limit_s: float=0.25, download_timeout: int=180
+legiscan_private	corpus_manager.py	287	293	FunctionDef	CorpusManager._get_conn	self
+legiscan_private	corpus_manager.py	295	313	FunctionDef	CorpusManager._init_db	self
+legiscan_private	corpus_manager.py	317	329	FunctionDef	CorpusManager._api_get	self, params: dict, timeout: Optional[int]=None
+legiscan_private	corpus_manager.py	331	335	FunctionDef	CorpusManager._meta_get	self, key: str
+legiscan_private	corpus_manager.py	337	341	FunctionDef	CorpusManager._meta_set	self, key: str, value: str
+legiscan_private	corpus_manager.py	345	382	FunctionDef	CorpusManager.get_active_sessions	self, jurisdiction: str
+legiscan_private	corpus_manager.py	384	396	FunctionDef	CorpusManager.get_cached_sessions	self, jurisdiction: Optional[str]=None
+legiscan_private	corpus_manager.py	400	410	FunctionDef	CorpusManager.get_dataset_list	self, jurisdiction: str
+legiscan_private	corpus_manager.py	412	479	FunctionDef	CorpusManager.bootstrap_session	self, session_id: int, jurisdiction: str, progress_cb: Optional[Callable[[float, str], None]]=None
+legiscan_private	corpus_manager.py	481	516	FunctionDef	CorpusManager._download_dataset_zip	self, session_id: int, access_key: str
+legiscan_private	corpus_manager.py	518	533	FunctionDef	CorpusManager._upsert_person	self, conn: sqlite3.Connection, p: dict
+legiscan_private	corpus_manager.py	535	583	FunctionDef	CorpusManager._upsert_rollcall	self, conn: sqlite3.Connection, r: dict, bill_id: int
+legiscan_private	corpus_manager.py	585	674	FunctionDef	CorpusManager._ingest_zip	self, zip_bytes: bytes, session_id: int, jurisdiction: str, progress_cb: Optional[Callable], stats: dict
+legiscan_private	corpus_manager.py	678	754	FunctionDef	CorpusManager._bootstrap_via_masterlist	self, session_id: int, jurisdiction: str, progress_cb: Optional[Callable]
+legiscan_private	corpus_manager.py	756	764	FunctionDef	CorpusManager._record_bootstrap	self, session_id: int, jurisdiction: str
+legiscan_private	corpus_manager.py	768	871	FunctionDef	CorpusManager.refresh_session	self, session_id: int, jurisdiction: str, progress_cb: Optional[Callable[[float, str], None]]=None
+legiscan_private	corpus_manager.py	875	923	FunctionDef	CorpusManager._upsert_bill	self, conn: sqlite3.Connection, row: dict, stats: dict
+legiscan_private	corpus_manager.py	925	939	FunctionDef	CorpusManager._process_bill_votes	self, conn: sqlite3.Connection, bill_detail: dict
+legiscan_private	corpus_manager.py	943	953	FunctionDef	CorpusManager.record_keyword_match	self, bill_id: int, keyword: str
+legiscan_private	corpus_manager.py	955	960	FunctionDef	CorpusManager.get_keyword_matches	self, bill_id: int
+legiscan_private	corpus_manager.py	964	1084	FunctionDef	CorpusManager.search_bills	self, query: str='', jurisdiction_filter: Optional[list[str]]=None, status_filter: Optional[list[str]]=None, keyword_filter: Optional[list[str]]=None, limit: int=500
+legiscan_private	corpus_manager.py	1088	1127	FunctionDef	CorpusManager.get_bills_by_ids	self, bill_ids: list
+legiscan_private	corpus_manager.py	1131	1149	FunctionDef	CorpusManager.get_corpus_stats	self
+legiscan_private	corpus_manager.py	1151	1156	FunctionDef	CorpusManager.get_all_session_jurisdictions	self
+legiscan_private	corpus_manager.py	1160	1163	FunctionDef	CorpusManager.close	self
+legiscan_private	corpus_manager.py	1167	1187	FunctionDef	CorpusManager.get_roll_calls_for_bill	self, bill_id: int
+legiscan_private	corpus_manager.py	1189	1203	FunctionDef	CorpusManager.get_votes_for_legislator	self, staff_legislator_id: str
+legiscan_private	corpus_manager.py	1205	1231	FunctionDef	CorpusManager.get_votes_for_legislator_by_name	self, first_name: str, last_name: str
+legiscan_private	corpus_manager.py	1233	1245	FunctionDef	CorpusManager.get_staff_cross_reference	self, staff_name: str
+legiscan_private	corpus_manager.py	1248	1334	FunctionDef	CorpusManager.sync_people_mapping	self, staff_df: pd.DataFrame
+legiscan_private	corpus_manager.py	1336	1341	FunctionDef	CorpusManager.get_people_mapping_stats	self
+legiscan_private	corpus_manager.py	1343	1363	FunctionDef	CorpusManager.get_votes_for_legislator_by_name	self, first_name: str, last_name: str
+legiscan_private	corpus_manager.py	1367	1373	FunctionDef	CorpusManager.get_bill	self, bill_id: int
+legiscan_private	corpus_manager.py	1375	1459	FunctionDef	CorpusManager.get_bill_text	self, bill_id: int, doc_id: Optional[int]=None
+legiscan_private	job_manager.py	10	116	ClassDef	JobManager	""
+legiscan_private	job_manager.py	11	13	FunctionDef	JobManager.__init__	self, db_path: str
+legiscan_private	job_manager.py	15	38	FunctionDef	JobManager._init_db	self
+legiscan_private	job_manager.py	40	52	FunctionDef	JobManager.start_job	self, job_type: str, jurisdiction: str='', session_scope: str='', initiated_by: str='system'
+legiscan_private	job_manager.py	54	64	FunctionDef	JobManager.update_job_progress	self, job_id: str, records_processed: int, api_calls: int=0
+legiscan_private	job_manager.py	66	87	FunctionDef	JobManager.finish_job	self, job_id: str, status: str, new_items: int=0, updated_items: int=0, records_processed: int=0, api_calls: int=0, error_summary: str=''
+legiscan_private	job_manager.py	89	100	FunctionDef	JobManager.get_recent_jobs	self, limit: int=15
+legiscan_private	job_manager.py	102	116	FunctionDef	JobManager.get_running_jobs	self
+legiscan_private	job_runner.py	8	25	FunctionDef	run_bootstrap_job	corpus, session_id: int, jurisdiction: str, job_manager: JobManager, progress_cb: Optional[Callable]=None
+legiscan_private	job_runner.py	27	44	FunctionDef	run_refresh_job	corpus, session_id: int, jurisdiction: str, job_manager: JobManager, progress_cb: Optional[Callable]=None
+legiscan_private	job_runner.py	46	66	FunctionDef	run_rescan_job	corpus, states: list, data_dir: str, job_manager: JobManager, progress_cb: Optional[Callable]=None, initiated_by='system'
+legiscan_private	legiscan_comprehensive_tracker.py	16	20	FunctionDef	load_keywords	""
+legiscan_private	legiscan_comprehensive_tracker.py	28	38	FunctionDef	load_existing_csv	""
+legiscan_private	legiscan_comprehensive_tracker.py	50	51	FunctionDef	log	message
+legiscan_private	legiscan_comprehensive_tracker.py	53	60	FunctionDef	get_bill_details	bill_id
+legiscan_private	legiscan_comprehensive_tracker.py	62	177	FunctionDef	fetch_bills_by_keyword	keyword
+legiscan_private	legiscan_git_sync_update.py	23	24	FunctionDef	load_data	""
+legiscan_private	legiscan_git_sync_update.py	26	30	FunctionDef	load_keywords	""
+legiscan_private	legiscan_git_sync_update.py	32	35	FunctionDef	save_keywords	keywords
+legiscan_private	legiscan_git_sync_update.py	37	41	FunctionDef	load_tracked	""
+legiscan_private	legiscan_git_sync_update.py	43	46	FunctionDef	save_tracked	tracked
+legiscan_private	legiscan_git_sync_update.py	48	52	FunctionDef	load_notes	""
+legiscan_private	legiscan_git_sync_update.py	54	57	FunctionDef	save_notes	notes
+legiscan_private	legiscan_git_sync_update_2.py	28	41	FunctionDef	load_data	""
+legiscan_private	legiscan_git_sync_update_2.py	43	58	FunctionDef	load_keywords	""
+legiscan_private	legiscan_git_sync_update_2.py	60	71	FunctionDef	save_keywords	keywords
+legiscan_private	legiscan_git_sync_update_2.py	73	87	FunctionDef	load_tracked	""
+legiscan_private	legiscan_git_sync_update_2.py	89	100	FunctionDef	save_tracked	tracked
+legiscan_private	legiscan_git_sync_update_2.py	102	116	FunctionDef	load_notes	""
+legiscan_private	legiscan_git_sync_update_2.py	118	129	FunctionDef	save_notes	notes
+legiscan_private	legiscan_git_sync_update_2.py	131	144	FunctionDef	search_bills	df, search_term
+legiscan_private	legiscan_git_sync_update_2.py	146	187	FunctionDef	create_summary_dashboard	df, tracked_bills, bill_notes
+legiscan_private	legiscan_git_sync_update_3.py	28	41	FunctionDef	load_data	""
+legiscan_private	legiscan_git_sync_update_3.py	43	58	FunctionDef	load_keywords	""
+legiscan_private	legiscan_git_sync_update_3.py	60	71	FunctionDef	save_keywords	keywords
+legiscan_private	legiscan_git_sync_update_3.py	73	87	FunctionDef	load_tracked	""
+legiscan_private	legiscan_git_sync_update_3.py	89	100	FunctionDef	save_tracked	tracked
+legiscan_private	legiscan_git_sync_update_3.py	102	116	FunctionDef	load_notes	""
+legiscan_private	legiscan_git_sync_update_3.py	118	129	FunctionDef	save_notes	notes
+legiscan_private	legiscan_git_sync_update_3.py	131	144	FunctionDef	search_bills	df, search_term
+legiscan_private	legiscan_git_sync_update_3.py	146	187	FunctionDef	create_summary_dashboard	df, tracked_bills, bill_notes
+legiscan_private	legiscan_git_sync_update_8_7.py	23	25	FunctionDef	sync_with_remote	""
+legiscan_private	legiscan_git_sync_update_8_7.py	119	125	FunctionDef	regenerate_friendly_status_options	""
+legiscan_private	legiscan_git_sync_update_8_7.py	129	146	FunctionDef	get_jurisdiction_from_bill_number	bill_number
+legiscan_private	legiscan_git_sync_update_8_7.py	149	162	FunctionDef	apply_jurisdiction_columns	df, func
+legiscan_private	legiscan_git_sync_update_8_7.py	167	181	FunctionDef	load_data	""
+legiscan_private	legiscan_git_sync_update_8_7.py	185	193	FunctionDef	load_keywords	""
+legiscan_private	legiscan_git_sync_update_8_7.py	196	209	FunctionDef	save_keywords	keywords
+legiscan_private	legiscan_git_sync_update_8_7.py	213	221	FunctionDef	load_saved_views	""
+legiscan_private	legiscan_git_sync_update_8_7.py	223	236	FunctionDef	save_saved_views	views
+legiscan_private	legiscan_git_sync_update_8_7.py	239	247	FunctionDef	load_tracked	""
+legiscan_private	legiscan_git_sync_update_8_7.py	250	263	FunctionDef	save_tracked	tracked
+legiscan_private	legiscan_git_sync_update_8_7.py	267	275	FunctionDef	load_notes	""
+legiscan_private	legiscan_git_sync_update_8_7.py	278	291	FunctionDef	save_notes	notes
+legiscan_private	legiscan_git_sync_update_8_7.py	295	297	FunctionDef	_profile_notes_path	kind: str
+legiscan_private	legiscan_git_sync_update_8_7.py	299	308	FunctionDef	load_profile_notes	kind: str
+legiscan_private	legiscan_git_sync_update_8_7.py	310	322	FunctionDef	save_profile_notes	kind: str, notes: dict
+legiscan_private	legiscan_git_sync_update_8_7.py	326	342	FunctionDef	search_df	df: pd.DataFrame, query: str
+legiscan_private	legiscan_git_sync_update_8_7.py	349	372	FunctionDef	apply_sort	df: pd.DataFrame, sort_key: str
+legiscan_private	legiscan_git_sync_update_8_7.py	376	387	FunctionDef	get_corpus_status_options	corpus
+legiscan_private	legiscan_git_sync_update_8_7.py	390	423	FunctionDef	get_tracked_bills_df	tracked_bills, corpus, df_csv: pd.DataFrame
+legiscan_private	legiscan_git_sync_update_8_7.py	426	450	FunctionDef	build_export_df	source_df: pd.DataFrame, bill_notes: dict, tracked_bills: list
+legiscan_private	legiscan_git_sync_update_8_7.py	453	491	FunctionDef	run_smart_header	df_count, app_mode, corpus, tracked_bills
+legiscan_private	legiscan_git_sync_update_8_7.py	495	503	FunctionDef	_normalize_note	note: dict
+legiscan_private	legiscan_git_sync_update_8_7.py	506	545	FunctionDef	_show_bill_text_modal	bill_id, doc_id, bill_number, bill_url=None
+legiscan_private	legiscan_git_sync_update_8_7.py	547	726	FunctionDef	_render_bill_card	row, raw_note: dict, bill_id: str, bill_notes: dict, tracked_bills: list, key_prefix: str
+legiscan_private	legiscan_git_sync_update_8_7.py	742	746	FunctionDef	get_job_manager	""
+legiscan_private	legiscan_git_sync_update_8_7.py	749	753	FunctionDef	get_staff_manager	""
+legiscan_private	legiscan_git_sync_update_8_7.py	756	763	FunctionDef	get_corpus_manager	api_key: str=''
+legiscan_private	legiscan_git_sync_update_8_7.py	1229	1260	FunctionDef	run_unified_filters	work_df
+legiscan_private	legiscanner.py	54	59	FunctionDef	load_keywords	filepath=KEYWORDS_FILE
+legiscan_private	legiscanner.py	62	66	FunctionDef	load_cache	filepath=CACHE_FILE
+legiscan_private	legiscanner.py	69	72	FunctionDef	save_cache	cache, filepath=CACHE_FILE
+legiscan_private	legiscanner.py	75	97	FunctionDef	fetch_search_results	jurisdiction, keyword
+legiscan_private	legiscanner.py	100	114	FunctionDef	get_bill_details	bill_id
+legiscan_private	legiscanner.py	117	170	FunctionDef	flatten_bill	details, jurisdiction, keyword
+legiscan_private	legiscanner.py	173	183	FunctionDef	load_existing_csv	filepath=CSV_FILE
+legiscan_private	legiscanner.py	185	259	FunctionDef	run_scan	states=None, data_dir=None
+legiscan_private	staff_diagnostics.py	5	82	FunctionDef	render_staff_diagnostics	staff_manager: StaffManager
+legiscan_private	staff_manager.py	80	88	FunctionDef	normalize_district	dist: str, chamber: str
+legiscan_private	staff_manager.py	90	112	FunctionDef	normalize_name_components	raw_name: str
+legiscan_private	staff_manager.py	114	115	FunctionDef	canonical_key	state: str, chamber: str, dist_code: str, last_name: str
+legiscan_private	staff_manager.py	117	144	FunctionDef	resolve_legislator	df: pd.DataFrame, norm_name: str, last_name: str, chamber: str, dist_code: str
+legiscan_private	staff_manager.py	146	147	FunctionDef	normalize_leg_name	name: str
+legiscan_private	staff_manager.py	149	166	FunctionDef	safe_split_names	names_str: str
+legiscan_private	staff_manager.py	168	512	ClassDef	StaffManager	""
+legiscan_private	staff_manager.py	169	171	FunctionDef	StaffManager.__init__	self, db_path: str
+legiscan_private	staff_manager.py	173	174	FunctionDef	StaffManager._get_conn	self
+legiscan_private	staff_manager.py	176	194	FunctionDef	StaffManager._init_db	self
+legiscan_private	staff_manager.py	196	252	FunctionDef	StaffManager.ingest_spreadsheet	self, filepath: str, state='CA'
+legiscan_private	staff_manager.py	254	301	FunctionDef	StaffManager._process_office_staff	self, df: pd.DataFrame, chamber: str, state: str, tab: str, conn: sqlite3.Connection, stats: dict
+legiscan_private	staff_manager.py	303	346	FunctionDef	StaffManager._process_issues	self, df: pd.DataFrame, chamber: str, tab: str, conn: sqlite3.Connection, stats: dict
+legiscan_private	staff_manager.py	348	380	FunctionDef	StaffManager._process_committees	self, df: pd.DataFrame, chamber: str, tab: str, conn: sqlite3.Connection, stats: dict
+legiscan_private	staff_manager.py	382	407	FunctionDef	StaffManager.sync_live_sheet	self, url: str, temp_dir: str, state='CA'
+legiscan_private	staff_manager.py	409	413	FunctionDef	StaffManager.get_last_import_job	self
+legiscan_private	staff_manager.py	415	419	FunctionDef	StaffManager.get_job_history	self, limit: int=10
+legiscan_private	staff_manager.py	421	425	FunctionDef	StaffManager.get_unmatched_rows	self, limit: int=100
+legiscan_private	staff_manager.py	429	431	FunctionDef	StaffManager.get_all_legislators	self
+legiscan_private	staff_manager.py	433	437	FunctionDef	StaffManager.get_legislator_staff	self, leg_id: str
+legiscan_private	staff_manager.py	439	443	FunctionDef	StaffManager.get_legislator_issues	self, leg_id: str
+legiscan_private	staff_manager.py	445	449	FunctionDef	StaffManager.get_committee_staff	self, cmte_name: str
+legiscan_private	staff_manager.py	451	472	FunctionDef	StaffManager.get_legislator_committee_matrix	self, leg_norm_name: str
+legiscan_private	staff_manager.py	474	496	FunctionDef	StaffManager.get_staff_by_name	self, name: str
+legiscan_private	staff_manager.py	498	512	FunctionDef	StaffManager.build_staff_name_index	self
+legiscan_private	sync_github_repo.py	11	32	FunctionDef	ensure_repo	""
+legiscan_private	sync_github_repo.py	35	61	FunctionDef	sync_with_remote	""
+legiscan_private	sync_staff_directory.py	57	116	FunctionDef	main	""
+local_voter_file_app	core/api.py	12	337	ClassDef	AppAPI	""
+local_voter_file_app	core/api.py	13	17	FunctionDef	AppAPI.__init__	self, db
+local_voter_file_app	core/api.py	19	22	FunctionDef	AppAPI._invalidate_cache	self
+local_voter_file_app	core/api.py	24	34	FunctionDef	AppAPI.select_file	self
+local_voter_file_app	core/api.py	36	40	FunctionDef	AppAPI.start_import	self, file_path, state, county, mapping
+local_voter_file_app	core/api.py	45	107	FunctionDef	AppAPI._build_filter_conditions	self, query, filters
+local_voter_file_app	core/api.py	112	135	FunctionDef	AppAPI.search_voters	self, query=None, filters=None, limit=100, offset=0
+local_voter_file_app	core/api.py	140	157	FunctionDef	AppAPI.get_voter_detail	self, voter_id
+local_voter_file_app	core/api.py	162	172	FunctionDef	AppAPI.get_elections	self
+local_voter_file_app	core/api.py	174	183	FunctionDef	AppAPI.get_parties	self
+local_voter_file_app	core/api.py	188	201	FunctionDef	AppAPI.count_voters	self, query=None, filters=None
+local_voter_file_app	core/api.py	206	208	FunctionDef	AppAPI.get_tags	self
+local_voter_file_app	core/api.py	210	221	FunctionDef	AppAPI.create_tag	self, name, color='#3182ce'
+local_voter_file_app	core/api.py	223	227	FunctionDef	AppAPI.delete_tag	self, tag_id
+local_voter_file_app	core/api.py	229	236	FunctionDef	AppAPI.get_voter_tags	self, voter_id
+local_voter_file_app	core/api.py	238	247	FunctionDef	AppAPI.add_voter_tag	self, voter_id, tag_id
+local_voter_file_app	core/api.py	249	255	FunctionDef	AppAPI.remove_voter_tag	self, voter_id, tag_id
+local_voter_file_app	core/api.py	257	265	FunctionDef	AppAPI.bulk_add_tag	self, voter_ids, tag_id
+local_voter_file_app	core/api.py	270	278	FunctionDef	AppAPI.bulk_update_custom_data	self, voter_ids, key, value
+local_voter_file_app	core/api.py	283	287	FunctionDef	AppAPI.get_stats	self
+local_voter_file_app	core/api.py	289	315	FunctionDef	AppAPI.delete_file	self, file_id
+local_voter_file_app	core/api.py	321	334	FunctionDef	AppAPI.create_list	self, name, criteria=None, is_static=True, voter_ids=None
+local_voter_file_app	core/api.py	336	337	FunctionDef	AppAPI.get_lists	self
+local_voter_file_app	core/database.py	4	185	ClassDef	Database	""
+local_voter_file_app	core/database.py	5	11	FunctionDef	Database.__init__	self, db_path
+local_voter_file_app	core/database.py	13	133	FunctionDef	Database._init_schema	self
+local_voter_file_app	core/database.py	135	174	FunctionDef	Database._migrate_schema	self
+local_voter_file_app	core/database.py	176	179	FunctionDef	Database.query	self, sql, args=()
+local_voter_file_app	core/database.py	181	185	FunctionDef	Database.execute	self, sql, args=()
+local_voter_file_app	core/importer.py	8	163	ClassDef	Importer	""
+local_voter_file_app	core/importer.py	9	10	FunctionDef	Importer.__init__	self, db
+local_voter_file_app	core/importer.py	12	20	FunctionDef	Importer.get_columns	self, file_path
+local_voter_file_app	core/importer.py	22	163	FunctionDef	Importer.import_file	self, file_path, state, county, mapping
+local_voter_file_app	main.py	7	32	FunctionDef	main	""
+priority_precinct_generator_beta	app.py	40	45	FunctionDef	get_active_contest_file	""
+priority_precinct_generator_beta	app.py	52	61	FunctionDef	get_file_mime_type	path
+priority_precinct_generator_beta	app.py	63	76	FunctionDef	check_csm_has_fixtures	""
+priority_precinct_generator_beta	app.py	78	380	FunctionDef	build_output_manifest	run_context=None
+priority_precinct_generator_beta	app.py	382	383	FunctionDef	persist_output_manifest	manifest
+priority_precinct_generator_beta	app.py	385	499	FunctionDef	create_outputs_zip	manifest, run_context=None
+priority_precinct_generator_beta	app.py	501	575	FunctionDef	render_download_panel	manifest, run_context=None
+priority_precinct_generator_beta	app.py	578	581	FunctionDef	save_uploaded	file_obj, filename
+priority_precinct_generator_beta	app.py	584	625	FunctionDef	check_status	""
+priority_precinct_generator_beta	app.py	629	632	FunctionDef	get_file_mtime	path
+priority_precinct_generator_beta	app.py	635	637	FunctionDef	cached_inspect_and_load_file	file_path, sheet_name=None, mtime=0.0
+priority_precinct_generator_beta	app.py	640	642	FunctionDef	cached_generate_file_inventory	file_path, sheet_name=None, mtime=0.0
+priority_precinct_generator_beta	app.py	645	655	FunctionDef	get_cached_match_rate	voter_file_path, v_mtime, contest_file_path, c_mtime, contest_prec_col
+priority_precinct_generator_beta	app.py	658	666	FunctionDef	get_cached_precinct_match_report	voter_file_path, v_mtime, contest_file_path, selected_sheet, c_mtime, contest_prec_col
+priority_precinct_generator_beta	app.py	670	747	FunctionDef	get_cached_geo_options	voter_file_path, mprec_path, city_path, dist_path, derive_sonoma_sd, voter_col_mappings=None, mprec_col_mappings=None, city_col_mappings=None, dist_col_mappings=None
+priority_precinct_generator_beta	contest_manager.py	11	12	FunctionDef	clean_column_name	col
+priority_precinct_generator_beta	contest_manager.py	14	35	FunctionDef	to_clean_str	val
+priority_precinct_generator_beta	contest_manager.py	37	77	FunctionDef	clean_multi_level_headers	df
+priority_precinct_generator_beta	contest_manager.py	79	135	FunctionDef	inspect_and_load_file	file_path, sheet_name=None
+priority_precinct_generator_beta	contest_manager.py	137	198	FunctionDef	generate_file_inventory	file_path, sheet_name=None, output_dir=OUTPUT_DIR
+priority_precinct_generator_beta	contest_manager.py	200	270	FunctionDef	normalize_contest_precincts	contest_df, contest_prec_col, voter_precincts, county='Sonoma', output_dir=OUTPUT_DIR
+priority_precinct_generator_beta	contest_manager.py	272	326	FunctionDef	generate_precinct_match_report	contest_df, contest_precinct_col, voter_precincts, county='Sonoma', output_dir=OUTPUT_DIR
+priority_precinct_generator_beta	contest_manager.py	328	336	FunctionDef	save_classification_config	config_list, output_dir=OUTPUT_DIR
+priority_precinct_generator_beta	contest_manager.py	340	350	FunctionDef	is_test_mode_active	""
+priority_precinct_generator_beta	contest_manager.py	352	356	FunctionDef	is_fixture_path	path
+priority_precinct_generator_beta	contest_manager.py	358	463	FunctionDef	load_classification_config	output_dir=OUTPUT_DIR
+priority_precinct_generator_beta	contest_manager.py	465	556	FunctionDef	add_config_provenance_columns	df, config, file_path, target_params=None, relationship=None
+priority_precinct_generator_beta	contest_manager.py	558	909	FunctionDef	run_enrichment_calculations	base_scored_df, contest_df, contest_prec_col, config, influence_weight=0.2, county='Sonoma', output_dir=OUTPUT_DIR, contest_file_path=None, relationship=None
+priority_precinct_generator_beta	contest_manager.py	912	977	FunctionDef	save_diagnostics	df_final, config, base_scored_df, contest_df, contest_prec_col, output_dir
+priority_precinct_generator_beta	contest_signal_model.py	9	19	FunctionDef	is_test_mode_active	""
+priority_precinct_generator_beta	contest_signal_model.py	21	25	FunctionDef	is_fixture_path	path
+priority_precinct_generator_beta	contest_signal_model.py	27	37	FunctionDef	calculate_file_hash	file_path
+priority_precinct_generator_beta	contest_signal_model.py	39	574	FunctionDef	calculate_precinct_contest_signals	production_df, contest_library, column_classification_matrix, current_campaign_profile
+priority_precinct_generator_beta	contest_signal_model.py	576	664	FunctionDef	aggregate_precinct_signal_scores	precinct_contest_signal_matrix, contest_library
+priority_precinct_generator_beta	contest_signal_model.py	666	843	FunctionDef	generate_preview_rankings	production_df, aggregate_signal_scores, current_campaign_profile
+priority_precinct_generator_beta	contest_signal_model.py	845	866	FunctionDef	generate_correlation_matrix	precinct_contest_signal_matrix
+priority_precinct_generator_beta	contest_signal_model.py	868	1033	FunctionDef	generate_contest_signal_validation_report	contest_library, column_classification_matrix, precinct_contest_signal_matrix, current_campaign_profile
+priority_precinct_generator_beta	core_diagnostics.py	6	108	FunctionDef	generate_diagnostic_outputs	outputs_dir, state_dict
+priority_precinct_generator_beta	file_manager.py	27	35	FunctionDef	load_file_metadata	data_dir=DATA_DIR
+priority_precinct_generator_beta	file_manager.py	37	44	FunctionDef	save_file_metadata	metadata, data_dir=DATA_DIR
+priority_precinct_generator_beta	file_manager.py	46	63	FunctionDef	delete_system_copy	role, data_dir=DATA_DIR
+priority_precinct_generator_beta	file_manager.py	65	147	FunctionDef	sync_metadata_with_disk	data_dir=DATA_DIR
+priority_precinct_generator_beta	file_manager.py	149	204	FunctionDef	assign_tag_role	filename, role, data_dir=DATA_DIR
+priority_precinct_generator_beta	file_manager.py	206	232	FunctionDef	archive_file	filename, data_dir=DATA_DIR
+priority_precinct_generator_beta	file_manager.py	234	254	FunctionDef	unarchive_file	filename, data_dir=DATA_DIR
+priority_precinct_generator_beta	file_manager.py	256	278	FunctionDef	delete_file	filename, data_dir=DATA_DIR
+priority_precinct_generator_beta	geo_processor.py	10	120	FunctionDef	generate_district_assignment_from_shapes	srprec_zip, assembly_zip, sup_zip, output_dir
+priority_precinct_generator_beta	geo_processor.py	122	185	FunctionDef	generate_city_assignment_from_shapes	srprec_zip, city_zip, output_dir
+priority_precinct_generator_beta	geo_processor.py	187	230	FunctionDef	extract_precinct_metrics	srprec_zip, output_dir
+priority_precinct_generator_beta	main.py	39	60	FunctionDef	get_contest_file_provenance	active_path
+priority_precinct_generator_beta	main.py	65	68	FunctionDef	reset_qa	""
+priority_precinct_generator_beta	main.py	70	72	FunctionDef	normalize_columns	df
+priority_precinct_generator_beta	main.py	74	83	FunctionDef	to_clean_district_str	val
+priority_precinct_generator_beta	main.py	85	106	FunctionDef	derive_sonoma_supervisorial	precinct_name
+priority_precinct_generator_beta	main.py	108	142	FunctionDef	generate_template	""
+priority_precinct_generator_beta	main.py	144	155	FunctionDef	is_mock_district_file	df, file_path=''
+priority_precinct_generator_beta	main.py	157	166	FunctionDef	is_sonoma_context	voter_file_path, city_df=None
+priority_precinct_generator_beta	main.py	168	194	FunctionDef	find_voter_geo_columns	df, overrides=None
+priority_precinct_generator_beta	main.py	196	269	FunctionDef	generate_supervisorial_prefix_validation	voter_df, geo_cols, output_dir
+priority_precinct_generator_beta	main.py	271	366	FunctionDef	load_inputs	allow_mock=False, voter_col_mappings=None
+priority_precinct_generator_beta	main.py	368	405	FunctionDef	build_voter_flags	df, has_prior_turnout, geo_cols_lower, derive_sonoma_sd=False, voter_col_mappings=None
+priority_precinct_generator_beta	main.py	407	470	FunctionDef	score_precincts	df, weights, has_prior_turnout, election_context='Primary', target_turnout_override=None, enforce_size_guardrail=True
+priority_precinct_generator_beta	main.py	472	510	FunctionDef	normalize_and_rank_precincts	df, weights, scope_prefix='Selected_Universe'
+priority_precinct_generator_beta	main.py	513	2354	FunctionDef	generate_proof_exports	base_df, filtered_df, score_df, contest_df, contest_prec_col, config, county, weights, contest_influence_weight, election_context, target_turnout_override, enforce_size_guardrail, has_contest, target_params, active_overrides, countywide_coverage, universe_coverage, normalized_precs_list, contest_file_path, override_scope_mismatch=False, contest_scope_auto_applied=False, relationship='unknown_scope', run_context=None, config_verdict='CONFIG_PASS', scope_override_confirmed=False, allow_low_coverage_contest=False
+priority_precinct_generator_beta	main.py	2357	2397	FunctionDef	generate_alignment_validation_report	output_dir, has_contest
+priority_precinct_generator_beta	main.py	2399	3082	FunctionDef	run_pipeline	weights=None, target_params=None, allow_mock=False, county='Sonoma', derive_sonoma_sd=None, contest_file_path=None, contest_prec_col=None, contest_influence_weight=0.3, allow_low_coverage_contest=False, voter_col_mappings=None, mprec_col_mappings=None, city_col_mappings=None, dist_col_mappings=None, election_context='Primary', target_turnout_override=None, enforce_size_guardrail=True, override_scope_mismatch=False, contest_scope_auto_applied=False, run_mode='USER_DASHBOARD_MODE', trigger_source='streamlit_ui', scope_override_confirmed=False
+priority_precinct_generator_beta	run_audit_tests.py	19	969	FunctionDef	run_tests	""
+priority_precinct_generator_beta	run_audit_tests_noemoji.py	18	206	FunctionDef	run_tests	""
+priority_precinct_generator_beta	scratch/build_precinct_crosswalk.py	9	18	FunctionDef	clean_voter_precinct	p
+priority_precinct_generator_beta	scratch/build_precinct_crosswalk.py	20	85	FunctionDef	parse_pdf	path, name
+priority_precinct_generator_beta	scratch/build_precinct_crosswalk.py	87	98	FunctionDef	get_file_hash	path
+priority_precinct_generator_beta	scratch/build_precinct_crosswalk.py	100	116	FunctionDef	write_self_healing_log	triggered, source, files, hashes, status, reason=None
+priority_precinct_generator_beta	scratch/build_precinct_crosswalk.py	118	295	FunctionDef	build_canonical_crosswalk	reg_to_voting_path=None, voting_to_reg_path=None, output_path=None
+priority_precinct_generator_beta	scratch/contest_audit.py	10	16	FunctionDef	clean_prec_name	val
+priority_precinct_generator_beta	scratch/contest_audit.py	18	188	FunctionDef	run_audit	""
+priority_precinct_generator_beta	scratch/generate_explainability_data.py	13	591	FunctionDef	main	""
+priority_precinct_generator_beta	scratch/inspect_base_df.py	10	38	FunctionDef	inspect	""
+priority_precinct_generator_beta	scratch/inventory_and_trace.py	14	18	FunctionDef	get_config_hash	config_obj
+priority_precinct_generator_beta	scratch/inventory_and_trace.py	20	30	FunctionDef	get_file_hash	file_path
+priority_precinct_generator_beta	scratch/inventory_and_trace.py	32	36	FunctionDef	format_timestamp	timestamp_val
+priority_precinct_generator_beta	scratch/inventory_and_trace.py	38	228	FunctionDef	run_inventory_and_trace	""
+priority_precinct_generator_beta	scratch/precinct_granularity_audit.py	13	211	FunctionDef	run_granularity_audit	""
+priority_precinct_generator_beta	scratch/run_incomplete_sov_validation.py	12	56	FunctionDef	run_incomplete_sov_validation	""
+priority_precinct_generator_beta	scratch/run_production_pipeline.py	11	24	FunctionDef	run_production	""
+priority_precinct_generator_beta	scratch/run_real_validation.py	14	24	FunctionDef	get_file_hash	file_path
+priority_precinct_generator_beta	scratch/run_real_validation.py	26	156	FunctionDef	run_real_world_validation	""
+priority_precinct_generator_beta	scratch/test_pdf_parse.py	3	13	FunctionDef	dump_pages	path, n_pages=2
+priority_precinct_generator_beta	scratch/test_user_supervisor.py	19	117	FunctionDef	run_automated_supervisor_test	""
+priority_precinct_generator_beta	tests/create_mocks.py	5	49	FunctionDef	create_mock_data	""
+priority_precinct_generator_beta	tests/test_streamlit_app.py	16	122	FunctionDef	run_streamlit_app_test	""
+sonoma_reader	add_records.py	5	28	FunctionDef	append	db_path, data_path
+sonoma_reader	build_reader.py	17	74	FunctionDef	build	db, output
+sonoma_reader	digital_filings.py	21	22	FunctionDef	digest	*values
+sonoma_reader	digital_filings.py	25	26	FunctionDef	value	v
+sonoma_reader	digital_filings.py	29	30	FunctionDef	cents	v
+sonoma_reader	digital_filings.py	33	34	FunctionDef	name	row, prefix
+sonoma_reader	digital_filings.py	37	48	FunctionDef	inputs	""
+sonoma_reader	digital_filings.py	51	111	FunctionDef	import_digital	con
+sonoma_reader	digital_filings.py	114	156	FunctionDef	add_digital	con, tables
+sonoma_reader	drive_filings.py	14	26	FunctionDef	install_drive	con
+sonoma_reader	drive_filings.py	29	58	FunctionDef	link_filings	con
+sonoma_reader	drive_filings.py	62	87	FunctionDef	review_receipt_versions	con
+sonoma_reader	drive_filings.py	90	161	FunctionDef	link_races	con
+sonoma_reader	drive_filings.py	164	225	FunctionDef	add_drive_collections	con, tables, metadata
+sonoma_reader	expand_local.py	8	9	FunctionDef	short	*args
+sonoma_reader	expand_local.py	10	11	FunctionDef	clean	v
+sonoma_reader	expand_local.py	12	91	FunctionDef	run	db, source
+sonoma_reader	export_funding_gaps.py	15	111	FunctionDef	main	target
+sonoma_reader	export_recovery_queue.py	13	15	FunctionDef	write	path, fields, rows
+sonoma_reader	export_recovery_queue.py	18	54	FunctionDef	export	target
+sonoma_reader	extract_drive_filings.py	28	30	FunctionDef	write	stem, fields, rows
+sonoma_reader	extract_drive_filings.py	33	34	FunctionDef	iso	value
+sonoma_reader	extract_drive_filings.py	37	42	FunctionDef	dollars_at	data, right, height
+sonoma_reader	extract_drive_filings.py	45	53	FunctionDef	read_pdfs	registry, input_dir
+sonoma_reader	extract_drive_filings.py	56	59	FunctionDef	electronic_cover	text
+sonoma_reader	extract_drive_filings.py	62	71	FunctionDef	statement	text, pages
+sonoma_reader	extract_drive_filings.py	74	94	FunctionDef	schedule_a	doc, schedule_pages
+sonoma_reader	extract_drive_filings.py	97	108	FunctionDef	named_position	page
+sonoma_reader	extract_drive_filings.py	111	163	FunctionDef	extract	input_dir
+sonoma_reader	extract_drive_workbooks.py	19	23	FunctionDef	clean	row
+sonoma_reader	extract_drive_workbooks.py	26	68	FunctionDef	extract	source_dir
+sonoma_reader	extract_funding_gap_filings.py	34	36	FunctionDef	write	name, columns, rows
+sonoma_reader	extract_funding_gap_filings.py	39	59	FunctionDef	main	""
+sonoma_reader	extract_measure_j_batch5.py	32	33	FunctionDef	cents	v
+sonoma_reader	extract_measure_j_batch5.py	36	39	FunctionDef	column_amount	data, right, row_y, tolerance=5
+sonoma_reader	extract_measure_j_batch5.py	42	43	FunctionDef	digest	value
+sonoma_reader	extract_measure_j_batch5.py	46	87	FunctionDef	page_rows	schedule, data
+sonoma_reader	extract_measure_j_batch5.py	90	164	FunctionDef	main	""
+sonoma_reader	extract_queue_receipts.py	18	65	FunctionDef	main	""
+sonoma_reader	extract_race_audit.py	42	46	FunctionDef	write	name, headers, rows
+sonoma_reader	extract_race_audit.py	49	50	FunctionDef	cents	value
+sonoma_reader	extract_race_audit.py	53	54	FunctionDef	integer	value
+sonoma_reader	extract_race_audit.py	57	58	FunctionDef	sha	path
+sonoma_reader	extract_race_audit.py	61	76	FunctionDef	classify	title
+sonoma_reader	extract_race_audit.py	79	103	FunctionDef	candidates	lines
+sonoma_reader	extract_race_audit.py	106	140	FunctionDef	extract_results	""
+sonoma_reader	extract_race_audit.py	143	144	FunctionDef	raw_box	page, span
+sonoma_reader	extract_race_audit.py	147	173	FunctionDef	extract_page_donors	page
+sonoma_reader	extract_race_audit.py	176	216	FunctionDef	extract_finance	""
+sonoma_reader	extract_race_cycles.py	45	49	FunctionDef	get_pages	member
+sonoma_reader	extract_race_cycles.py	52	60	FunctionDef	kind_scope	label
+sonoma_reader	extract_race_cycles.py	63	69	FunctionDef	record	when, number, label, ballot_size, votes, page, printed_page, stage, state
+sonoma_reader	extract_race_cycles.py	72	128	FunctionDef	november	pages
+sonoma_reader	extract_race_cycles.py	131	166	FunctionDef	june	pages
+sonoma_reader	funding_follow.py	20	92	FunctionDef	install_follow	con
+sonoma_reader	funding_follow.py	95	107	FunctionDef	portal	r
+sonoma_reader	funding_follow.py	110	148	FunctionDef	add_follow	con, tables, meta
+sonoma_reader	import_history.py	9	9	FunctionDef	iso	d
+sonoma_reader	import_history.py	10	10	FunctionDef	cents	s
+sonoma_reader	import_history.py	11	19	FunctionDef	spans	page
+sonoma_reader	import_history.py	20	36	FunctionDef	items	page
+sonoma_reader	import_history.py	37	73	FunctionDef	main	db, archives
+sonoma_reader	import_municipal_archives.py	10	52	FunctionDef	load	database, archive_dir, locations
+sonoma_reader	import_sources.py	8	11	FunctionDef	rows	sheet
+sonoma_reader	import_sources.py	12	13	FunctionDef	cents	v
+sonoma_reader	import_sources.py	14	110	FunctionDef	make	atlas_path, finance_path, out, influence_path=None
+sonoma_reader	import_three_cycles.py	16	56	FunctionDef	run	path
+sonoma_reader	index_municipal_pages.py	14	32	FunctionDef	process	task
+sonoma_reader	index_municipal_pages.py	34	42	FunctionDef	run	paths, folder
+sonoma_reader	measure_j_batch4.py	8	17	FunctionDef	install_batch4	con
+sonoma_reader	measure_j_batch5.py	9	17	FunctionDef	install_batch5	con
+sonoma_reader	measure_j_batch5.py	20	83	FunctionDef	reader_batch5	con, tables, metadata
+sonoma_reader	measure_j_batch6.py	6	81	FunctionDef	reader_batch6	con, tables
+sonoma_reader	queue_recovery.py	11	28	FunctionDef	load_recovery	con
+sonoma_reader	queue_recovery.py	31	50	FunctionDef	add_recovery	con, tables
+sonoma_reader	queue_recovery.py	53	55	FunctionDef	verify_sources	con
+sonoma_reader	race_audit.py	23	81	FunctionDef	install_audit	con
+sonoma_reader	race_audit.py	84	85	FunctionDef	jump	collection, query
+sonoma_reader	race_audit.py	88	111	FunctionDef	add_audit_collections	con, tables
+sonoma_reader	race_catalog.py	19	20	FunctionDef	slug	value
+sonoma_reader	race_catalog.py	23	25	FunctionDef	year_in	value
+sonoma_reader	race_catalog.py	28	281	FunctionDef	install	con
+sonoma_reader	race_cycles.py	29	95	FunctionDef	install_cycles	con
+sonoma_reader	race_cycles.py	98	139	FunctionDef	add_cycle_collections	con, tables
+sonoma_reader	race_reader.py	6	7	FunctionDef	case_search	collection, query=''
+sonoma_reader	race_reader.py	10	88	FunctionDef	add_race_collections	con, tables
+sonoma_reader	reader_data.py	21	69	FunctionDef	install_views	database
+sonoma_reader	reader_data.py	72	289	FunctionDef	prepare_reader	con, tables
+sonoma_reader	reconcile_measure_j_batch5.py	16	18	FunctionDef	rows	path
+sonoma_reader	reconcile_measure_j_batch5.py	21	25	FunctionDef	write	path, headings, values
+sonoma_reader	reconcile_measure_j_batch5.py	28	80	FunctionDef	main	""
+sonoma_reader	review_district2.py	13	19	FunctionDef	statement	member, committee, start, end, totals, note
+sonoma_reader	review_district2.py	21	23	FunctionDef	payments	sid, page, rows
+sonoma_reader	review_district2.py	25	29	FunctionDef	donors	sid, page, lines
+sonoma_reader	review_district2.py	31	33	FunctionDef	debt	sid, page, rows
+sonoma_reader	reviewed_2022.py	3	18	FunctionDef	load	path
+sonoma_reader	targeted_filing_review.py	13	40	FunctionDef	install_target_review	con
+sonoma_reader	targeted_filing_review.py	44	68	FunctionDef	load_healdsburg	con
+sonoma_reader	targeted_filing_review.py	71	133	FunctionDef	add_target_review	con, tables
+sonoma_reader	verify_digital_filings.py	11	53	FunctionDef	database	""
+sonoma_reader	verify_digital_filings.py	56	107	FunctionDef	browser	exe, example
+sonoma_reader	verify_drive_filings.py	11	53	FunctionDef	database	""
+sonoma_reader	verify_drive_filings.py	56	101	FunctionDef	browser	exe
+sonoma_reader	verify_funding_follow.py	10	39	FunctionDef	database	""
+sonoma_reader	verify_funding_follow.py	42	88	FunctionDef	browser	exe
+sonoma_reader	verify_queue_recovery.py	11	45	FunctionDef	database	""
+sonoma_reader	verify_queue_recovery.py	48	110	FunctionDef	browser	exe
+sonoma_reader	verify_race_audit.py	10	40	FunctionDef	check_database	""
+sonoma_reader	verify_race_audit.py	43	78	FunctionDef	check_browser	executable
+sonoma_reader	verify_race_catalog.py	9	40	FunctionDef	database	""
+sonoma_reader	verify_race_catalog.py	43	94	FunctionDef	browser	executable
+sonoma_reader	verify_race_cycles.py	10	42	FunctionDef	database	""
+sonoma_reader	verify_race_cycles.py	45	97	FunctionDef	browser	executable
+sonoma_reader	verify_release.py	13	81	FunctionDef	check_database	""
+sonoma_reader	verify_release.py	84	94	FunctionDef	check_zip	package, baseline
+sonoma_reader	verify_release.py	97	205	FunctionDef	check_browser	executable, baseline_html
+sonoma_reader	verify_targeted_filing_review.py	10	45	FunctionDef	database	""
+sonoma_reader	verify_targeted_filing_review.py	48	83	FunctionDef	browser	exe
+sonoma_reader	workbench.py	6	106	FunctionDef	add_workbench	con, tables

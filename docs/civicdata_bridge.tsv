@@ -1,0 +1,25 @@
+web/app.js line	AppAPI method
+72	get_stats
+100	delete_file
+117	select_file
+178	start_import
+263	add_voter_tag
+264	get_voter_tags
+269	remove_voter_tag
+270	get_voter_tags
+302	create_tag
+305	add_voter_tag
+307	get_voter_tags
+342	create_tag
+344	bulk_add_tag
+358	get_tags
+419	create_tag
+433	delete_tag
+441	bulk_add_tag
+451	get_parties
+504	get_elections
+550	count_voters
+553	search_voters
+614	get_voter_detail
+746	create_list
+753	get_lists
