@@ -193,17 +193,23 @@ class BackupPipelineTest(unittest.TestCase):
         home = self.base / "gnupg"
         home.mkdir()
         genv = {**os.environ, "GNUPGHOME": to_bash(home) if "Git" in gpg else str(home)}
-        made = subprocess.run([gpg, "--batch", "--passphrase", "", "--quick-gen-key", "backup-test@example.invalid",
-                               "default", "default", "1d"], env=genv, capture_output=True, text=True)
-        self.assertEqual(made.returncode, 0, made.stderr)
+        for uid in ("backup-test@example.invalid", "second-machine@example.invalid"):
+            made = subprocess.run([gpg, "--batch", "--passphrase", "", "--quick-gen-key", uid,
+                                   "default", "default", "1d"], env=genv, capture_output=True, text=True)
+            self.assertEqual(made.returncode, 0, made.stderr)
         os.environ["GNUPGHOME"] = genv["GNUPGHOME"]
         try:
-            result = self.run_backup("--execute", "--recipient=backup-test@example.invalid")
+            result = self.run_backup("--execute", "--recipient=backup-test@example.invalid",
+                                     "--recipient=second-machine@example.invalid")
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             [backup] = list(self.fx["out"].iterdir())
             self.assertTrue((backup / "data.tar.gz.gpg").is_file())
             self.assertFalse((backup / "data.tar.gz").exists())
             self.assertNotIn(FAKE_SECRET.encode(), (backup / "config.tar.gz.gpg").read_bytes())
+            packets = subprocess.run([gpg, "--batch", "--list-packets", "--list-only", str(backup / "data.tar.gz.gpg")],
+                                     env=genv, capture_output=True, text=True)
+            self.assertEqual((packets.stdout + packets.stderr).count(":pubkey enc packet:"), 2,
+                             "backup must be decryptable by either recipient key")
             verified = self.verify(backup)
             self.assertEqual(verified.returncode, 0, verified.stdout + verified.stderr)
         finally:

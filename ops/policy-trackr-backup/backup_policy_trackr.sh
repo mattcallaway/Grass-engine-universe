@@ -11,7 +11,8 @@
 #   SHA256SUMS           hashes of the encrypted files and the manifest (for checking after download)
 #
 # Encryption (required unless --no-encrypt is given for a local fixture test):
-#   --recipient KEYID    public-key encryption (no secret ever stored on the server), or
+#   --recipient KEYID    public-key encryption (no secret ever stored on the server). Repeat it to encrypt
+#                        to several keys (e.g. each workstation plus an offline recovery key); any one decrypts.
 #   --symmetric          gpg prompts for a passphrase on the terminal.
 #
 # Overridable for testing: DATA_DIR, ENV_FILES, OUT_ROOT, RELEASE_DIR_HINT, CONFIG_PATHS, UNIT_PATTERN,
@@ -29,12 +30,12 @@ PYTHON=${PYTHON:-python3}
 
 mode=dry-run
 encrypt=""
-recipient=""
+recipients=()
 for arg in "$@"; do
     case "$arg" in
         --execute) mode=execute ;;
         --symmetric) encrypt=symmetric ;;
-        --recipient=*) encrypt=recipient; recipient=${arg#--recipient=} ;;
+        --recipient=*) encrypt=recipient; recipients+=(-r "${arg#--recipient=}") ;;
         --no-encrypt) encrypt=none ;;
         -h|--help) sed -n '2,22p' "$0"; exit 0 ;;
         *) echo "Unknown argument: $arg" >&2; exit 2 ;;
@@ -210,7 +211,7 @@ mkdir -p "$out"
 secure_mode 0700 "$out"
 for name in data.tar.gz config.tar.gz; do
     case "$encrypt" in
-        recipient) gpg --batch --yes --trust-model always -r "$recipient" -o "$out/$name.gpg" -e "$work/$name" ;;
+        recipient) gpg --batch --yes --trust-model always "${recipients[@]}" -o "$out/$name.gpg" -e "$work/$name" ;;
         symmetric) gpg --yes --symmetric --cipher-algo AES256 -o "$out/$name.gpg" "$work/$name" ;;
         none) cp "$work/$name" "$out/$name" ;;
     esac

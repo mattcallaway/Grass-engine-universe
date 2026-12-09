@@ -18,8 +18,9 @@ Takes a complete, consistent, encrypted copy of the tracker host, so the API key
 ## Before you run it
 
 1. **Pick the encryption.** Public-key is preferred because no passphrase or private key ever touches the server.
-   - On your PC, with Git for Windows' `gpg` or Gpg4win: `gpg --quick-gen-key "Policy Trackr backups <you@example>"`, then `gpg --armor --export <that id> > backup-pub.asc`. Copy `backup-pub.asc` to the server and `gpg --import backup-pub.asc` as root.
-   - Or use `--symmetric`, and gpg asks for a passphrase on the server terminal. Store the passphrase in your password manager.
+   - **Multiple machines:** repeat `--recipient` once per key, e.g. `--recipient="Backups - desktop" --recipient="Backups - laptop" --recipient="Backups - recovery"`. Any one of those private keys can decrypt every backup, so losing one machine doesn't lock you out. Keep the "recovery" key offline (USB drive or password manager attachment).
+   - Create a key on each machine with Git for Windows' `gpg` or Gpg4win: `gpg --quick-gen-key "Backups - desktop" default default never`, then `gpg --armor --export "Backups - desktop" > desktop-pub.asc`. Import each public key on the server as root with `gpg --import desktop-pub.asc`.
+   - Or use `--symmetric`, and gpg asks for a passphrase on the server terminal. Store the passphrase in your password manager. It decrypts anywhere.
 2. Save the API key separately in your password manager (done already).
 3. Choose a short window. The app is down for the time it takes to copy about 52 MB (seconds).
 
@@ -70,7 +71,7 @@ Covered (7 tests):
 - a tampered download is rejected;
 - a failed SQLite check still restarts units and publishes nothing;
 - a missing `users.json` aborts before anything is stopped;
-- public-key encryption round-trips through `verify_backup.py`.
+- public-key encryption to **two** recipient keys round-trips through `verify_backup.py`, and the archive carries both key packets.
 
 Recorded result 2026-12-09, Windows 11 + Git Bash, Python 3.12, `legiscan_private@fcd557a`: **7 passed**.
 
