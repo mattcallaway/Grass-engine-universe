@@ -71,6 +71,7 @@ The VPS hosts the workspace, scheduler, evidence store and public-data adapters.
 | Start here | Contents |
 |---|---|
 | [Code intelligence standing order](docs/CODE_INTELLIGENCE_STANDING_ORDER.md) | Required reference for code changes, technical indexes, and review handoffs |
+| [2026-12-09 code discovery and integration map](docs/discovery/2026-12-09/00_README_and_Executive_Summary.md) | Dated evidence: revisions, caller/callee contracts, schema and ID crosswalk, build/reuse matrix, municipal build spec, staged plan, owner decisions and the [pre-installation checklist](docs/discovery/2026-12-09/08_Preinstall_Verification_Checklist.md) |
 | [Roadmap and benchmarks](ROADMAP.md) | Planned checkpoints and how to measure them |
 | [Elected officials and dashboard plan](docs/roadmaps/ELECTED_OFFICIALS_AND_DASHBOARD.md) | Current scope, available records and missing capabilities |
 | [Current LegiScan audit and module atlas](https://github.com/mattcallaway/legiscan_private/tree/fcd557aac69150ccd270e3fc463118d688945028/docs/techmap) | Current implementation map and audited baseline |

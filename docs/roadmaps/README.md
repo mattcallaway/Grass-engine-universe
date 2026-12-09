@@ -9,3 +9,4 @@
 - [Campaign finance integration and reconciliation](CAMPAIGN_FINANCE_INTEGRATION_AND_RECONCILIATION.md)
 - [Indexed functions wishlist](Grass_Engine_Functions_Wishlist_Indexed.md)
 - [Wishlist implementation roadmap and living catalog contract](Grass_Engine_Wishlist_Implementation_Roadmap.md)
+- [2026-12-09 code discovery, owner decisions and staged integration plan](../discovery/2026-12-09/00_README_and_Executive_Summary.md) · [Pre-installation checklist](../discovery/2026-12-09/08_Preinstall_Verification_Checklist.md)

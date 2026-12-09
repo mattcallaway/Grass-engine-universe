@@ -25,7 +25,7 @@ Within a wave, complete the listed prerequisites before a dependent capability�
 | **F5** | Research and operations | Policy Trackr saved views, Topic Inbox, tracking and durable jobs. | Cases, watches, priorities, user/manual recovery, review queues and source-backed alerts. |
 | **F6** | Evidence, time and retrieval | Source IDs, source documents, local model concept and existing SQLite data. | Start with full-text and relational queries. Consider vector indexing, document diff, graph traversal or temporal projections only when evaluation makes the use case concrete. |
 | **F7** | Geography, implementation and outside systems | Public boundary candidates and existing agency or project sources. | Add versioned geographic data, procurement and implementation records. Consider PostGIS for measured spatial workloads or GeoJSON for simpler distribution. |
-| **F8** | Access and portability | Private Policy Trackr workspace and local authenticated CivicData workflow. | Approved public-reference imports, scoped project access, safe exports and documented restores. Keep voter-file records and matches within the authorized local setting for the initial companion pilot. |
+| **F8** | Access and portability | Private Policy Trackr workspace and local authenticated CivicData workflow. | Approved public-reference imports, scoped project access, safe exports and documented restores. Keep voter-file records and matches within the authorized local setting for the initial companion pilot. *(Superseded for this deployment by owner decision D2, 2026-12-09: an admin-only private-server store; see GE-033.)* |
 
 Use the existing VPS and its observed deployment path before changing infrastructure. Authoritative decisions, votes, evidence locators and finance totaling remain deterministic and reviewable. Model-based classification or discovery can suggest evidence and relationships, with an auditable review path and clear coverage limits.
 
@@ -423,6 +423,8 @@ Each entry links to its registry ID. Prerequisites list other capabilities, whil
 **A local CivicData companion** · Wave C · [Wishlist](Grass_Engine_Functions_Wishlist_Indexed.md#ge-033)
 
 **Foundations.** F3, F8. **Prerequisites.** [GE-008](Grass_Engine_Wishlist_Implementation_Roadmap.md#ge-008), [GE-012](Grass_Engine_Wishlist_Implementation_Roadmap.md#ge-012), [GE-024](Grass_Engine_Wishlist_Implementation_Roadmap.md#ge-024).
+
+> **Owner decision, 2026-12-09 (D2):** CivicData will run on the private server in its own `civicdata.db`, reachable only by admin-tier users, instead of a local-only companion. The ID and wave are unchanged until the registry owner rescopes this entry. The protective intent becomes the acceptance check: zero voter fields in shared tables, logs, job payloads or model inputs, and no access below admin. See the [decision record](../discovery/2026-12-09/07_Owner_Decisions_and_Design_Updates.md#d2--online-private-deployment-and-access-tiers) and the [pre-installation checklist](../discovery/2026-12-09/08_Preinstall_Verification_Checklist.md#g-access-control-preconditions-07-d2-d5).
 
 **First slice.** Add an approved public-reference bundle to the existing authenticated CivicData workflow, and show evidence alongside authorized local records. Keep local identity candidates, notes and corrections in scope.
 
