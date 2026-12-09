@@ -7,3 +7,5 @@
 - [Sonoma County and Santa Rosa calendar ingestion specification](Grass_Engine_Sonoma_and_Santa_Rosa_Calendar_Ingestion_Spec.md)
 - [Municipal source fallback and universal intake](Grass_Engine_Municipal_Source_Fallback_and_Universal_Intake.md)
 - [Campaign finance integration and reconciliation](CAMPAIGN_FINANCE_INTEGRATION_AND_RECONCILIATION.md)
+- [Indexed functions wishlist](Grass_Engine_Functions_Wishlist_Indexed.md)
+- [Wishlist implementation roadmap and living catalog contract](Grass_Engine_Wishlist_Implementation_Roadmap.md)
