@@ -4,3 +4,5 @@
 - [Elected officials and dashboard plan](ELECTED_OFFICIALS_AND_DASHBOARD.md)
 - [Expanded product plan](Grass_Engine_Expanded_Product_Plan.md)
 - [LegiScan ingestion, classification and shared issue register design](Grass_Engine_LegiScan_Ingestion_and_Classification_Design.md)
+- [Sonoma County and Santa Rosa calendar ingestion specification](Grass_Engine_Sonoma_and_Santa_Rosa_Calendar_Ingestion_Spec.md)
+- [Municipal source fallback and universal intake](Grass_Engine_Municipal_Source_Fallback_and_Universal_Intake.md)
