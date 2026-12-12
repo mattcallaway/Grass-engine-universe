@@ -2,6 +2,7 @@
 
 - [First-release checkpoints and benchmarks](../../ROADMAP.md)
 - [Elected officials and dashboard plan](ELECTED_OFFICIALS_AND_DASHBOARD.md)
+- [Government directory build plan](Grass_Engine_Government_Directory_Build_Plan.md)
 - [Expanded product plan](Grass_Engine_Expanded_Product_Plan.md)
 - [LegiScan ingestion, classification and shared issue register design](Grass_Engine_LegiScan_Ingestion_and_Classification_Design.md)
 - [Sonoma County and Santa Rosa calendar ingestion specification](Grass_Engine_Sonoma_and_Santa_Rosa_Calendar_Ingestion_Spec.md)
