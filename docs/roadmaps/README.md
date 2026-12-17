@@ -1,6 +1,7 @@
 # Roadmaps
 
 - [First-release checkpoints and benchmarks](../../ROADMAP.md)
+- [Grass Engine Universe product blueprint](GRASS_ENGINE_UNIVERSE_PRODUCT_BLUEPRINT.md)
 - [Standalone Universe implementation stages](STANDALONE_IMPLEMENTATION_STAGES.md)
 - [Municipal fetch, parse and classify plan](Grass_Engine_Municipal_Fetch_Parse_Classify_Plan.md)
 - [Elected officials and dashboard plan](ELECTED_OFFICIALS_AND_DASHBOARD.md)
