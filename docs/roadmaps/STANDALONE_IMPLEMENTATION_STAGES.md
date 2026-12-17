@@ -10,6 +10,8 @@ Grass Engine Universe owns the application, issue register, evidence store, clas
 | Official municipal records | Begin with the Sonoma County file `2026-0337` proposal and final meeting evidence used by the existing fixture. Use additional labeled PDFs and HTML to qualify extraction and classification later. |
 | Sonoma Reader | Import a narrow, pinned, reviewed export with scope, period, treatment and provenance. Use the SMART Measure B control to verify totals. |
 
+The [integration function map](INTEGRATION_FUNCTION_MAP.md) and [symbol crosswalk](INTEGRATION_FUNCTION_CROSSWALK.tsv) identify the upstream code and proposed Universe contracts for these stages.
+
 ## Stage 1. Establish the register foundation
 
 **Scope includes GE-001 and GE-006.** Work from Universe `main` at `8ca3168` plus the verified Policy Trackr pilot tree. Start with one Universe-owned SQLite register and an independent local entry point for initialization, ingestion, verification, and reading. A UI framework and hosted topology can be decided separately.
