@@ -1,4 +1,6 @@
 # Grass Engine Universe
+
+> This document records the earlier Policy Trackr-hosted design. The [standalone implementation stages](STANDALONE_IMPLEMENTATION_STAGES.md) govern app ownership, intake, publication, and job storage. Use this document for source adapters and design reference.
 ## LegiScan-first ingestion, classification and cross-referencing
 
 **Design decision.** Build inside Policy Trackr’s LegiScan repository. Extend its SQLite corpus and Streamlit presentation. Keep the existing bill, session, person and roll-call records as the legislative backbone. Municipal records, Sonoma Reader exports and later sources enter through adapters that preserve their own identifiers and evidence. Federal, state, regional and local actions are first-class records. Each eligible action can be stored, indexed, classified, followed and cited on its own. The software base establishes how the app works. It gives no level of government priority in the register and requires no cross-jurisdictional link for inclusion. This is a proposed architecture for implementation review.
