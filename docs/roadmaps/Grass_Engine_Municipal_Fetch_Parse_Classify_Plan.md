@@ -1,10 +1,12 @@
 # Grass Engine municipal fetch, parse, and classify plan
 
-## First working release
+## Scheduled release after the manual pilot
+
+Grass Engine Universe owns the register, worker and municipal job store. The [standalone implementation stages](STANDALONE_IMPLEMENTATION_STAGES.md) define the manual County pilot that precedes this work.
 
 Build a scheduled fetch through classification for the Sonoma County Board of Supervisors and Santa Rosa City Council. A user can also fetch a meeting or date range on demand, raise a job's priority, upload a missing artifact, enter a record, and request reclassification. All entry points converge on the same pipeline, issue register, and coverage dashboard. Use the other samples to develop reusable parsing profiles and qualify new bodies.
 
-The pilot should show a newly published agenda flowing from a scheduled VPS job into Policy Trackr as individually cited, searchable items. It should observe a revised artifact, retain the earlier version, and attach subsequent outcomes where published. Live discovery, document access, and votes require separate verification. The earlier source investigation observed the calendar and vote pages in a browser and access failures from a shell. Test both pilot sources from the VPS, document each reachable discovery and download path, and measure automatic and manual coverage separately.
+The pilot should show a newly published agenda flowing from a scheduled job into Universe as individually cited, searchable items. It should observe a revised artifact, retain the earlier version, and attach subsequent outcomes where published. Live discovery, document access, and votes require separate verification. The earlier source investigation observed the calendar and vote pages in a browser and access failures from a shell. Test both pilot sources from the VPS, document each reachable discovery and download path, and measure automatic and manual coverage separately.
 
 ## What the provided files establish
 
@@ -30,7 +32,7 @@ A preliminary text extraction found fewer than 45 text characters on 64 pages of
 ## Fetch and monitor
 
 1. **Register each source.** Keep the jurisdiction, body ID, official calendar, feed and archive URLs, publication patterns, adapter, parser profile, and fetch limits. A calendar adapter discovers meetings and artifact links. Document parsers interpret layouts. Multiple bodies can share either part.
-2. **Schedule discovery and follow-up.** Reuse Policy Trackr job tracking and dispatch, and add a municipal lane so packets and OCR do not block legislative work. Start with daily polls, more frequent checks near scheduled meetings, and post-meeting follow-ups for missing outcomes. Run backfills at lower priority. Make timing configurable by source. Municipal fetching uses no LegiScan bill API quota.
+2. **Schedule discovery and follow-up.** Reuse proven job-tracking and retry behavior in the Universe municipal worker. Give municipal jobs their own store so acquisition and OCR cannot claim legislative jobs. Start with daily polls, more frequent checks near scheduled meetings, and post-meeting follow-ups for missing outcomes. Run backfills at lower priority. Make timing configurable by source. Municipal fetching uses no LegiScan bill API quota.
 3. **Follow the meeting and its files.** Capture event identifiers, body, time in the source time zone, status, meeting detail links, and primary and supplemental artifacts. Revisit current calendar entries and archives for revised agendas, packets, minutes, item histories, and vote detail. Try official alternate inventory or archive routes where available. Record blocked links, expected documents still pending, and fetch errors separately.
 4. **Preserve document versions.** Archive original bytes with source URL, body and event IDs, publication and fetch timestamps, role, content hash, and revision lineage. Changed bytes at the same URL create a new revision. Identical bytes can reuse storage while keeping distinct source relationships. Prefer stable official item IDs when matching reordered items. Route ambiguous lineages to review.
 5. **Give the operator control.** Support fetch now, date-range backfill, priority changes, reparse, reclassify, and missing-record investigation. Show scope, progress, retries, results, and actionable failures. Overlapping or retried jobs should converge without duplicate items or votes.
@@ -43,7 +45,7 @@ Normalize meeting, session, acting body, agenda revision, item, attachment, acti
 
 ## Classify items and log every recognized occurrence
 
-Reuse Policy Trackr's current topic rules first. The staged integration plan identifies the bill topic matcher as a candidate for reuse with normalized title, description, and subjects. Keep the link from those adapted fields back to individual source spans. Verify unchanged rule decisions on a saved set of existing bills. Keep municipal source and decision records in the proposed typed register storage, alongside connections to the existing Policy Trackr presentation.
+Reuse Policy Trackr's current topic rules first. The staged integration plan identifies the bill topic matcher as a candidate for reuse with normalized title, description, and subjects. Keep the link from those adapted fields back to individual source spans. Verify unchanged rule decisions on a saved set of existing bills. Keep municipal source and decision records in the proposed typed register storage, alongside the Universe issue workspace.
 
 | Log field | What it should explain |
 | --- | --- |

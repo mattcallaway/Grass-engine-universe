@@ -2,14 +2,14 @@
 
 ## Scope and launch order
 
-Build one authenticated Government Directory in Policy Trackr. The directory answers who holds an office, who works for them, who runs a department or agency, who oversees it, and how to reach the right person or office. It stores public work contacts and links staff to the meetings, agenda items, and issue portfolios for which they are documented.
+Build an authenticated Government Directory in Grass Engine Universe after the [manual issue-register pilot](STANDALONE_IMPLEMENTATION_STAGES.md). The directory answers who holds an office, who works for them, who runs a department or agency, who oversees it, and how to reach the right person or office. It stores public work contacts and links staff to the meetings, agenda items, and issue portfolios for which they are documented.
 
 | Release | Coverage |
 | --- | --- |
 | County Board pilot | All five Board of Supervisors offices, their elected officeholders and staff, Clerk of the Board staff, and County Executive leadership. Inventory every department and agency in the reporting chain, including governance exceptions. |
 | City pilot and county expansion | Santa Rosa and Windsor council seats, elected officials, dedicated staff where published, shared council staff, and management and clerk offices. Add county department and agency heads, deputies and named staff. Add the Sheriff-Coroner, District Attorney, Clerk-Recorder-Assessor, and Auditor-Controller-Treasurer-Tax Collector and their published office staff as independently elected branches. |
 | Full municipal coverage | Cloverdale, Cotati, Healdsburg, Petaluma, Rohnert Park, Sebastopol, and Sonoma join Santa Rosa and Windsor. Add departments, boards and commissions, staff liaisons, and program contacts in each municipality. |
-| Sacramento | Bring the existing Policy Trackr legislative staff directory into the same search view. Fill coverage for Capitol and district staff, committees and their published issue portfolios through the same source and review workflow. |
+| Sacramento | Use a reviewed adapter for the legislative staff data available from Policy Trackr. Fill coverage for Capitol and district staff, committees and their published issue portfolios through the same source and review workflow. |
 
 Track coverage for every expected office. An initial listing can have a verified shared contact while its named roster is partial. Continue adding named staff as their assignments and professional contacts can be sourced.
 

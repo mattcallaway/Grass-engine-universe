@@ -2,17 +2,15 @@
 
 Grass Engine Universe is a proposed research workspace for following public decisions across legislation, local government, elections and campaign finance. Its first job is to help someone answer a question with a dated record, a citation and a clear account of what still needs checking. A local organization could follow an issue through a city agenda, a council vote, a state bill, an implementation contract and subsequent monitoring, with the original evidence available at each step.
 
-**Planned first build.** Extend Policy Trackr with one searchable issue register for state, federal and local public actions. Start with the cached legislative corpus, manually acquired municipal records, and cron scans of official County and Santa Rosa calendar pages. Extend the existing classification engine and worker to local material. Independent actions remain searchable and followable. Documented crossovers get their own sourced links. [Roadmap and benchmarks](ROADMAP.md) · [Product and engineering plans](docs/roadmaps/README.md)
+**Planned first build.** Grass Engine Universe will own its application and searchable issue register in this repository. Policy Trackr remains a separate application and supplies legislative fixtures and reusable code. The local pilot starts with one manually cited Sonoma County decision and cached state and federal examples. An action can appear on its own, and any crossover is separately sourced. [Standalone implementation stages](docs/roadmaps/STANDALONE_IMPLEMENTATION_STAGES.md) · [Roadmap and benchmarks](ROADMAP.md)
 
 ## What exists today
 
 | Component | Verified baseline | First role in Grass Engine Universe |
 |---|---|---|
-| [Policy Trackr](https://github.com/mattcallaway/legiscan_private) | Streamlit tracker, LegiScan corpus, Topic Inbox and Civic Tags, quota controls and durable worker | Application base, cached legislative actions and classification |
+| [Policy Trackr](https://github.com/mattcallaway/legiscan_private) | Streamlit tracker, LegiScan corpus, Topic Inbox and Civic Tags, quota controls and durable worker | Reference implementation, cached legislative inputs and reusable classification logic |
 | Sonoma Political Reader | SQLite, source and filing workflow, 72 embedded HTML collections and a source-linked research workbench | Finance evidence adapter and model for coverage tracking |
-| [CivicData](https://github.com/mattcallaway/local_voter_file_app) | Python and pywebview desktop UI, mapped CSV import, local SQLite and full-text search | Outside the first release |
-| [Priority Precinct Generator](https://github.com/mattcallaway/priority_precinct_generator_beta) | Streamlit, Statement of Votes handling, spatial overlays and diagnostics | Outside the first release |
-| [Grass Engine Universe](https://github.com/mattcallaway/Grass-engine-universe) | Planning repository | Home for planning and eventually shared contracts and services |
+| [Grass Engine Universe](https://github.com/mattcallaway/Grass-engine-universe) | Planning repository | Home for the standalone application, register, adapters and tests |
 
 The Sonoma snapshot illustrates the value of building around evidence. Its HTML has 5,431 Money rows, 2,584 Connections, a 305-row Race coverage collection and filing-specific evidence. These are collection counts with different grains. A single campaign payment can appear on several schedules or in multiple reporting versions. The shared platform should reuse Sonoma’s reviewed counting rules and make source coverage visible alongside every total.
 
@@ -20,7 +18,7 @@ The Sonoma snapshot illustrates the value of building around evidence. Its HTML 
 
 ```mermaid
 flowchart TD
-  M["Official meeting sources"] --> W["VPS ingestion workers"]
+  M["Official meeting sources"] --> W["Universe intake and adapters"]
   L["Policy Trackr public corpus"] --> W
   S["Reviewed Sonoma exports"] --> W
   W --> E["Versioned evidence store"]
@@ -31,7 +29,7 @@ flowchart TD
   R --> I
 ```
 
-The VPS hosts the workspace, scheduler, evidence store and public-data adapters. The model can run on the VPS or on your separate machine over a private connection. Searches and source ingestion continue during a model outage. CivicData and precinct workflows are outside the first release.
+The pilot runs locally with Universe-owned storage. Scheduled acquisition and hosting follow the manual pilot. A locally hosted model may suggest classifications, and manual review remains available during a model outage.
 
 ## Who uses it
 
@@ -50,7 +48,7 @@ The VPS hosts the workspace, scheduler, evidence store and public-data adapters.
 
 | Decision | Proposed starting point | Revisit when |
 |---|---|---|
-| Repository structure | Umbrella repository for docs, shared contracts, adapters and the eventual VPS services. Separate app repositories. | Two apps repeatedly need atomic shared releases. |
+| Repository structure | This repository owns the Universe app, schema, tests and adapters. Source applications keep their own data and release cycles. | Two apps repeatedly need atomic shared releases. |
 | Database and search | Relational records with full-text search, typed relationship tables and an evidence store. | A representative corpus shows an unmet search or graph traversal need. |
 | AI | Structured suggestions and drafts from the local model, with provenance and review. | Benchmarks establish what can safely move from review to routine processing. |
 | First jurisdiction coverage | Sonoma County Board of Supervisors and Santa Rosa. | Both pass revision, coverage and operational tests. Healdsburg and Windsor then exercise different providers. |
@@ -73,6 +71,7 @@ The VPS hosts the workspace, scheduler, evidence store and public-data adapters.
 | [Code intelligence standing order](docs/CODE_INTELLIGENCE_STANDING_ORDER.md) | Required reference for code changes, technical indexes, and review handoffs |
 | [2026-12-09 code discovery and integration map](docs/discovery/2026-12-09/00_README_and_Executive_Summary.md) | Dated evidence: revisions, caller/callee contracts, schema and ID crosswalk, build/reuse matrix, municipal build spec, staged plan, owner decisions and the [pre-installation checklist](docs/discovery/2026-12-09/08_Preinstall_Verification_Checklist.md) |
 | [Roadmap and benchmarks](ROADMAP.md) | Planned checkpoints and how to measure them |
+| [Standalone implementation stages](docs/roadmaps/STANDALONE_IMPLEMENTATION_STAGES.md) | Work packages, dependencies, acceptance tests and scope |
 | [Elected officials and dashboard plan](docs/roadmaps/ELECTED_OFFICIALS_AND_DASHBOARD.md) | Current scope, available records and missing capabilities |
 | [Current LegiScan audit and module atlas](https://github.com/mattcallaway/legiscan_private/tree/fcd557aac69150ccd270e3fc463118d688945028/docs/techmap) | Current implementation map and audited baseline |
 | [Project inventory and technical atlas](docs/01_Application_Atlas.md) | Revisions, app profiles, normal entry points, dependencies and design limits |
